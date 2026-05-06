@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>🦁 TODO 리스트</title>
+
+  <link rel="stylesheet" href="lion_TodoList.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🦁 TODO 리스트</h1>
+
+    <div class="input-group">
+      <input
+        type="text"
+        id="todoInput"
+        placeholder="할 일을 입력하세요..."
+      >
+
+      <button onclick="addTodo()">추가</button>
+    </div>
+
+    <div id="todoList"></div>
+
+    <p id="count"></p>
+
+  </div>
+
+  <script>
+
+    // 상태 데이터
+    let todos = [
+      { text: "자바 공부", done: false },
+      { text: "DB 복습", done: true }
+    ];
+
+    // 화면 그리기
+    function render() {
+
+      const listEl = document.getElementById("todoList");
+      const countEl = document.getElementById("count");
+
+      listEl.innerHTML = "";
+
+      todos.forEach((todo, index) => {
+
+        const item = document.createElement("div");
+        item.className = "todo-item";
+
+        item.innerHTML = `
+          <div class="todo-left">
+
+            <input
+              type="checkbox"
+              ${todo.done ? "checked" : ""}
+              onchange="toggleTodo(${index})"
+            >
+
+            <span class="${todo.done ? "completed" : ""}">
+              🦁 ${todo.text}
+            </span>
+
+          </div>
+
+          <button
+            class="delete-btn"
+            onclick="removeTodo(${index})"
+          >
+            삭제
+          </button>
+        `;
+
+        listEl.appendChild(item);
+      });
+
+      const completed = todos.filter(todo => todo.done).length;
+
+      countEl.textContent =
+        "전체 " + todos.length + "개 / 완료 " + completed + "개 🦁";
+    }
+
+    // TODO 추가
+    function addTodo() {
+
+      const input = document.getElementById("todoInput");
+
+      const value = input.value.trim();
+
+      // 빈 값 방지
+      if (value === "") {
+        alert("할 일을 입력하세요!");
+        return;
+      }
+
+      todos.push({
+        text: value,
+        done: false
+      });
+
+      input.value = "";
+
+      render();
+    }
+
+    // TODO 삭제
+    function removeTodo(index) {
+
+      todos.splice(index, 1);
+
+      render();
+    }
+
+    // 체크 상태 변경
+    function toggleTodo(index) {
+
+      todos[index].done = !todos[index].done;
+
+      render();
+    }
+
+    // 엔터 입력 추가
+    document
+      .getElementById("todoInput")
+      .addEventListener("keypress", function(event) {
+
+        if (event.key === "Enter") {
+          addTodo();
+        }
+
+      });
+
+    // 초기 렌더링
+    render();
+
+  </script>
+
+</body>
+</html>
