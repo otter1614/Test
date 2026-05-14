@@ -61,6 +61,18 @@ button {
   gap: 8px;
 }
 
+/* 체크박스 스타일 */
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #FF6000;
+}
+
+input[type="checkbox"]:checked::before {
+  content: "✓";
+}
+
 .completed {
   text-decoration: line-through;
   color: gray;
